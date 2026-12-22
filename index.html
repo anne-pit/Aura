@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6e8ed">
+<title>AURA — Bien-être & mouvement</title>
+<style>
+:root{--pink:#f4dfe7;--mauve:#8c6b83;--cream:#fffaf5;--sage:#dce7dc;--ink:#463b43;--muted:#82757e;--line:#eadde3}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 20px 18px;background:linear-gradient(135deg,#f5e1e8,#eee5ef);text-align:center}
+header h1{margin:0;font:500 32px Georgia,serif;letter-spacing:5px;color:#75566e}header p{margin:6px 0 0;color:#786b75;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#fffaf5;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1;min-width:68px;border:0;border-radius:20px;padding:10px 12px;background:#f3e9ed;color:#705b69;font-weight:600}
+nav button.active{background:var(--mauve);color:white}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}
+section.page{display:none}section.page.active{display:block}
+h2{font:500 25px Georgia,serif;margin:8px 0 14px;color:#765c70}h3{font-size:17px;margin:0 0 8px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #70566a0a}
+.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,.action{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c9a9bd;outline-offset:2px}
+.action{border:0;border-radius:22px;padding:11px 16px;background:var(--mauve);color:white;font-weight:600;margin:4px 4px 4px 0}
+.secondary{background:#f2e7ec;color:#6d5365}.sage{background:#e2ece1;color:#4f6655}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;color:var(--ink);font:inherit;margin:5px 0 10px}
+textarea{min-height:100px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.stat{font:26px Georgia,serif;color:#805f77}.timer{font:38px Georgia,serif;text-align:center;padding:12px}
+ul{padding-left:20px}.item{padding:10px 0;border-bottom:1px solid #f1e8ec}.item:last-child{border:0}
+.notice{background:#f6edf1;border-radius:12px;padding:12px;font-size:13px;color:#725d69}
+footer{text-align:center;color:#998c94;font-size:12px;padding:20px}
+@media(max-width:420px){nav{gap:5px}nav button{font-size:12px;padding:9px 8px;min-width:58px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f4dfe7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+<header><h1>AURA</h1><p>Ton espace douceur, mouvement & équilibre</p></header>
+<nav aria-label="Navigation principale">
+<button class="active" data-page="accueil">Accueil</button>
+<button data-page="planning">Planning</button>
+<button data-page="sport">Sport</button>
+<button data-page="cycle">Cycle</button>
+<button data-page="outils">Outils</button>
+</nav>
+<main>
+<section id="accueil" class="page active">
+<h2>Bonjour 🌷</h2>
+<div class="card"><h3>Bienvenue dans ton espace AURA</h3><p class="muted">Avance à ton rythme. Chaque petit pas compte.</p><div class="grid"><div><div class="stat" id="doneCount">0</div><div class="muted">séances cochées</div></div><div><div class="stat" id="noteCount">0</div><div class="muted">notes enregistrées</div></div></div></div>
+<div class="card"><h3>Ton intention du jour</h3><p>Prendre soin de moi, sans pression.</p><button class="action" onclick="showPage('planning')">Voir mon planning</button></div>
+<div class="card"><h3>Les piliers AURA</h3><p>🌸 Méthode Lafay · 🧘 Pilates · 💓 Cardio · 🌿 Méditation</p></div>
+</section>
+<section id="planning" class="page">
+<h2>Mon planning</h2>
+<div class="card"><h3>Ajouter une séance</h3>
+<label for="planDate" class="muted">Date</label><input id="planDate" type="date">
+<label for="planType" class="muted">Activité</label><select id="planType"><option>Méthode Lafay</option><option>Pilates</option><option>Cardio</option><option>Méditation</option><option>Sweet Cross</option><option>Repos / récupération</option></select>
+<label for="planDetails" class="muted">Détail (facultatif)</label><input id="planDetails" placeholder="Ex. : séance douce de 20 min">
+<button class="action" id="addPlan">Ajouter au planning</button></div>
+<div class="card"><h3>Mes séances prévues</h3><div id="planList" class="muted">Aucune séance pour le moment.</div></div>
+</section>
+<section id="sport" class="page">
+<h2>Mes activités sportives</h2>
+<div class="grid">
+<div class="card"><h3>🌸 Méthode Lafay</h3><p class="muted">Renforcement progressif au poids du corps.</p></div>
+<div class="card"><h3>🧘 Pilates</h3><p class="muted">Mobilité, posture et gainage.</p></div>
+<div class="card"><h3>💓 Cardio</h3><p class="muted">Marche active, vélo ou cardio doux.</p></div>
+<div class="card"><h3>🌿 Méditation</h3><p class="muted">Respiration et retour au calme.</p></div>
+</div>
+<div class="card"><h3>Enregistrer une séance</h3><label class="muted" for="activity">Activité</label><select id="activity"><option>Méthode Lafay</option><option>Pilates</option><option>Cardio</option><option>Méditation</option><option>Sweet Cross</option><option>Marche</option></select><label class="muted" for="duration">Durée (minutes)</label><input id="duration" type="number" min="1" max="600" placeholder="Ex. 30"><label class="muted" for="performance">Comment je me suis sentie</label><textarea id="performance" placeholder="Énergie, ressenti, progrès…"></textarea><button class="action" id="saveActivity">Enregistrer</button></div>
+<div class="card"><h3>Mon journal sportif</h3><div id="activityList" class="muted">Aucune séance enregistrée.</div></div>
+</section>
+<section id="cycle" class="page">
+<h2>Mon calendrier de cycle</h2>
+<div class="card"><p class="muted">Entre le premier jour de tes dernières règles et la durée moyenne de ton cycle pour obtenir une estimation indicative.</p><label class="muted" for="periodStart">Premier jour des dernières règles</label><input type="date" id="periodStart"><label class="muted" for="cycleLength">Durée moyenne du cycle (jours)</label><input type="number" id="cycleLength" min="20" max="45" value="28"><label class="muted" for="periodLength">Durée des règles (jours)</label><input type="number" id="periodLength" min="1" max="10" value="5"><button class="action" id="calcCycle">Calculer l'estimation</button><div id="cycleResult" class="notice" style="margin-top:10px">Aucune estimation calculée.</div></div>
+<div class="notice">Cette estimation n'est pas une contraception et ne permet pas de confirmer l'ovulation ni une période fertile. Les cycles peuvent varier.</div>
+</section>
+<section id="outils" class="page">
+<h2>Mes outils</h2>
+<div class="card"><h3>Chrono d'entraînement par intervalles</h3>
+<p class="muted">Configure tes efforts, tes repos et le nombre de séries. Le chrono passe automatiquement d'une phase à l'autre.</p>
+<div class="grid">
+<div><label class="muted" for="workSeconds">Temps d'effort (secondes)</label><input id="workSeconds" type="number" min="1" max="3600" value="40"></div>
+<div><label class="muted" for="restSeconds">Repos entre les séries (secondes)</label><input id="restSeconds" type="number" min="0" max="3600" value="20"></div>
+<div><label class="muted" for="setCount">Nombre de séries</label><input id="setCount" type="number" min="1" max="50" value="5"></div>
+<div><label class="muted" for="finalRest">Repos après la dernière série (secondes)</label><input id="finalRest" type="number" min="0" max="3600" value="0"></div>
+</div>
+<div class="notice" id="phaseLabel" aria-live="polite">Prêt à commencer</div>
+<div class="timer" id="intervalTimer">00:40</div>
+<p class="muted" style="text-align:center" id="setLabel">Série 0 / 5</p>
+<div class="row"><button class="action" id="startIntervals">Démarrer</button><button class="action secondary" id="pauseIntervals">Pause</button><button class="action secondary" id="resetIntervals">Réinitialiser</button></div>
+<p class="muted" id="intervalStatus" aria-live="polite">Configure ton entraînement puis appuie sur Démarrer.</p>
+</div>
+<div class="card"><h3>Chronomètre simple</h3><div class="timer" id="timer">00:00</div><div class="row"><button class="action" id="startTimer">Démarrer</button><button class="action secondary" id="pauseTimer">Pause</button><button class="action secondary" id="resetTimer">Réinitialiser</button></div></div>
+<div class="card"><h3>Notes personnelles</h3><textarea id="notes" placeholder="Mes objectifs, mes ressentis, mes petites victoires…"></textarea><button class="action" id="saveNotes">Enregistrer mes notes</button><span id="noteStatus" class="muted" aria-live="polite"></span></div>
+</section>
+<footer>AURA · Prends soin de toi à ton rythme</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const storageKey="aura_samsung_v2";
+let state={plans:[],activities:[],notes:"",cycle:null};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");state={...state,...saved};}catch(e){}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){alert("Le stockage local est indisponible dans ce navigateur.");}}
+window.showPage=function(name){
+ document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id===name));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderPlans(){
+ const el=$("planList");if(!state.plans.length){el.textContent="Aucune séance pour le moment.";return;}
+ el.innerHTML=state.plans.map((p,i)=>`<div class="item"><label><input type="checkbox" data-done="${i}" ${p.done?"checked":""} style="width:auto;margin-right:8px">${escapeHtml(p.date)} · ${escapeHtml(p.type)}${p.details?" — "+escapeHtml(p.details):""}</label> <button class="action secondary" data-delplan="${i}">Supprimer</button></div>`).join("");
+ el.querySelectorAll("[data-done]").forEach(c=>c.addEventListener("change",()=>{state.plans[+c.dataset.done].done=c.checked;persist();updateStats();}));
+ el.querySelectorAll("[data-delplan]").forEach(b=>b.addEventListener("click",()=>{state.plans.splice(+b.dataset.delplan,1);persist();renderPlans();updateStats();}));
+}
+function renderActivities(){const el=$("activityList");if(!state.activities.length){el.textContent="Aucune séance enregistrée.";return;}el.innerHTML=state.activities.map(a=>`<div class="item"><strong>${escapeHtml(a.type)}</strong> · ${escapeHtml(a.duration)} min <span class="muted">(${escapeHtml(a.date)})</span><div>${escapeHtml(a.text)}</div></div>`).join("");}
+function updateStats(){$("doneCount").textContent=state.plans.filter(p=>p.done).length;$("noteCount").textContent=state.notes.trim()?1:0;}
+$("addPlan").addEventListener("click",()=>{const date=$("planDate").value;if(!date){alert("Choisis une date pour ta séance.");return;}state.plans.push({date,type:$("planType").value,details:$("planDetails").value.trim(),done:false});state.plans.sort((a,b)=>a.date.localeCompare(b.date));persist();renderPlans();$("planDetails").value="";});
+$("saveActivity").addEventListener("click",()=>{const duration=Number($("duration").value);if(!Number.isFinite(duration)||duration<1){alert("Indique une durée en minutes.");return;}state.activities.unshift({date:new Date().toLocaleDateString("fr-FR"),type:$("activity").value,duration,text:$("performance").value.trim()});persist();renderActivities();$("duration").value="";$("performance").value="";});
+$("notes").value=state.notes;$("saveNotes").addEventListener("click",()=>{state.notes=$("notes").value;persist();updateStats();$("noteStatus").textContent="Notes enregistrées ✓";});
+$("calcCycle").addEventListener("click",()=>{const start=$("periodStart").value,len=Number($("cycleLength").value),period=Number($("periodLength").value);if(!start||len<20||len>45||period<1||period>10){alert("Vérifie la date et les durées indiquées.");return;}const d=new Date(start+"T12:00:00");d.setDate(d.getDate()+len);const fmt=x=>x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});const ov=new Date(start+"T12:00:00");ov.setDate(ov.getDate()+len-14);$("cycleResult").textContent="Prochaines règles estimées autour du "+fmt(d)+". Ovulation théorique autour du "+fmt(ov)+". Ce sont des repères approximatifs, pas une prédiction médicale.";state.cycle={start,len,period};persist();});
+let seconds=0,interval=null;function drawTimer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+$("startTimer").addEventListener("click",()=>{if(interval!==null)return;interval=setInterval(()=>{seconds++;drawTimer();},1000);});
+$("pauseTimer").addEventListener("click",()=>{if(interval!==null){clearInterval(interval);interval=null;}});
+$("resetTimer").addEventListener("click",()=>{if(interval!==null)clearInterval(interval);interval=null;seconds=0;drawTimer();});
+
+/* Chrono multi-séries : effort puis récupération, avec passage automatique. */
+let intervalHandle=null, remaining=40, currentSet=0, phase="ready", totalSets=5;
+function formatClock(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+function readIntervalSettings(){
+ const work=Number($("workSeconds").value), rest=Number($("restSeconds").value);
+ const sets=Number($("setCount").value), final=Number($("finalRest").value);
+ if(!Number.isInteger(work)||work<1||!Number.isInteger(rest)||rest<0||!Number.isInteger(sets)||sets<1||!Number.isInteger(final)||final<0){alert("Vérifie les durées et le nombre de séries.");return null;}
+ return {work,rest,sets,final};
+}
+function renderInterval(){
+ $("intervalTimer").textContent=formatClock(remaining);
+ $("setLabel").textContent="Série "+currentSet+" / "+totalSets;
+ const labels={ready:"Prêt à commencer",work:"EFFORT",rest:"REPOS",final:"DERNIER REPOS",done:"Séance terminée"};
+ $("phaseLabel").textContent=labels[phase]||"En cours";
+}
+function stopInterval(){if(intervalHandle!==null){clearInterval(intervalHandle);intervalHandle=null;}}
+function nextIntervalPhase(){
+ const cfg=readIntervalSettings(); if(!cfg){stopInterval();return;}
+ if(phase==="work"){
+   if(currentSet<totalSets && cfg.rest>0){phase="rest";remaining=cfg.rest;}
+   else if(currentSet<totalSets){currentSet++;phase="work";remaining=cfg.work;}
+   else if(cfg.final>0){phase="final";remaining=cfg.final;}
+   else{phase="done";remaining=0;stopInterval();$("intervalStatus").textContent="Bravo, séance terminée !";}
+ }else if(phase==="rest"){
+   currentSet++;phase="work";remaining=cfg.work;
+ }else if(phase==="final"){
+   phase="done";remaining=0;stopInterval();$("intervalStatus").textContent="Bravo, séance terminée !";
+ }
+ renderInterval();
+ if(phase==="done"){try{const a=new AudioContext();const o=a.createOscillator();const g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.35);}catch(e){}}
+}
+$("startIntervals").addEventListener("click",()=>{
+ if(intervalHandle!==null)return;
+ const cfg=readIntervalSettings();if(!cfg)return;
+ if(phase==="ready"||phase==="done"){totalSets=cfg.sets;currentSet=1;phase="work";remaining=cfg.work;}
+ $("intervalStatus").textContent="Entraînement en cours…";
+ renderInterval();
+ intervalHandle=setInterval(()=>{
+   if(remaining>0){remaining--;renderInterval();}
+   if(remaining===0)nextIntervalPhase();
+ },1000);
+});
+$("pauseIntervals").addEventListener("click",()=>{stopInterval();$("intervalStatus").textContent="En pause. Appuie sur Démarrer pour reprendre.";});
+$("resetIntervals").addEventListener("click",()=>{
+ stopInterval();const cfg=readIntervalSettings();if(!cfg)return;
+ totalSets=cfg.sets;currentSet=0;phase="ready";remaining=cfg.work;
+ $("intervalStatus").textContent="Chrono réinitialisé.";renderInterval();
+});
+["workSeconds","restSeconds","setCount","finalRest"].forEach(id=>$(id).addEventListener("change",()=>{
+ if(phase==="ready"||phase==="done"){$("resetIntervals").click();}
+}));
+totalSets=Number($("setCount").value)||5;remaining=Number($("workSeconds").value)||40;renderInterval();
+renderPlans();renderActivities();updateStats();drawTimer();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+</body></html>
